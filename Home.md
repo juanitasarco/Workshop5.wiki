@@ -50,6 +50,7 @@ Se añadieron dos widgets al canal: un indicador numérico (Numeric Display) par
 
 Se realizó el montaje físico del circuito, conectando los componentes de acuerdo con el el código previamente realizado. La comunicación entre el ESP32 (maestro) y el Arduino UNO (esclavo) se estableció mediante el protocolo I2C, utilizando los pines SDA y SCL de cada uno respectivamente. El ESP32, además de controlar el sistema, suministró la alimentación a todos los componentes a través de la protoboard. El positivo del LED fue conectado al pin de salida digital 17 del ESP32y el negativo a tierra. El sensor LM35 fue conectado a 5v, al pin analógico A0 del Arduino y a tierra.
 
+![image](https://github.com/user-attachments/assets/bb210d7b-e40e-4db0-957e-68475b86a6bd)
 
 
 # Resultados
