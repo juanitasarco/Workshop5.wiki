@@ -25,23 +25,32 @@ Juan
 
 # Creación de la interfaz de usuario
 
-Para la visualización de los datos, se creó un canal en ThingSpeak. A través de la interfaz de usuario, se establecieron las características del canal, como su nombre, descripción y eel campo necesario para almacenar la variable medida. Acceda al canal a través del siguiente enlace: [https://thingspeak.mathworks.com/channels/2724503](https://thingspeak.mathworks.com/channels/2724503).
+Para la visualización de los datos, se creó un canal en ThingSpeak. A través de la interfaz de usuario, se establecieron las características del canal, como su nombre, descripción y el campo necesario para almacenar la variable medida. Acceda al canal a través del siguiente enlace: [https://thingspeak.mathworks.com/channels/2724503](https://thingspeak.mathworks.com/channels/2724503).
 
 ![image](https://github.com/user-attachments/assets/41b63940-ec48-4390-a68c-94e851d8c43f)
+
+Se añadieron dos widgets al canal: un indicador numérico (Numeric Display) para mostrar la temperatura actual y un indicador de lámpara (Lamp Indicator) para visualizar alertas cuando la temperatura superara los 30°C. Ambos widgets fueron configurados para utilizar el campo 1, donde se almacenan los valores de temperatura.
+
+![image](https://github.com/user-attachments/assets/9ab7900d-746a-4edc-8b04-e4e4bebcdc53)
+
 
 # Montaje físico
 
 Juan
 
-# Pruebas
+# Resultados
 
 En las pruebas, se identificó la necesidad de modificar las credenciales de Wi-Fi del ESP32 de manera dinámica para adaptarse a diferentes entornos de red. Esto fue necesario debido a limitaciones de compatibilidad al utilizar dispositivos Apple. Finalmente, se optó por utilizar un dispositivo Android para establecer una conexión estable.
 
 Inicialmente, se experimentaron dificultades para transmitir los datos al canal, lo que se evidenció en un historial de datos vacío. Tras una revisión detallada del código y la configuración de ThingSpeak, se logró solucionar el problema y se comenzó a visualizar la información en tiempo real.
 
-En la primera imgane se puede evidenciar 
+En la primera imagen se puede evidenciar la interfaz gráfica en funcionamiento, se observa el historial de los datos, junto con el dato actual y el led indicando que para este caso la temperatura es mayor a los 30°c, ya que se había realizado el proceso de colocar los dedos sobre el sensor LM35 para que se aumentara la temperatura.
  
 ![WhatsApp Image 2024-11-06 at 1 20 21 PM](https://github.com/user-attachments/assets/70af66aa-45a5-4161-98a6-e86d3c9bde4c)
+
+En la segunda imagen se observa una disminución de la temperatura a 23°C, lo cual es consecuencia de haber retirado los dedos del sensor de temperatura, provocando una reducción en la temperatura medida, además el indicador de la lámpara se encontraba apagado.
+
+![WhatsApp Image 2024-11-06 at 1 34 07 PM](https://github.com/user-attachments/assets/537f00be-ab8c-4051-8961-9232311254a1)
 
 
 # Referencias
