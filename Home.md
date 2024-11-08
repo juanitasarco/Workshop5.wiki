@@ -21,7 +21,9 @@ El siguiente diagrama de actividades detalla el proceso de monitoreo y control d
 
 # Documentación de código
 
-Juan
+Para implementar la comunicación entre el maestro y el esclavo, se utilizó el entorno de desarrollo Arduino IDE. Se crearon dos archivos de código: uno para el esclavo, que se encarga de leer los datos del sensor, y otro para el maestro, que solicita y procesa los datos.
+El esclavo utiliza el protocolo I2C, a través de la librería Wire.h, para comunicarse con el maestro. La dirección I2C del esclavo se establece en 0x04. El sensor de temperatura se conecta al pin analógico A0. Al recibir una solicitud del maestro, el esclavo realiza una conversión analógico-digital del valor leído del sensor, lo escala a un rango de voltaje y posteriormente lo convierte a una temperatura en grados Celsius. El valor de la temperatura se envía al maestro como respuesta a la solicitud.
+
 
 # Creación de la interfaz de usuario
 
