@@ -24,6 +24,14 @@ El siguiente diagrama de actividades detalla el proceso de monitoreo y control d
 Para implementar la comunicación entre el maestro y el esclavo, se utilizó el entorno de desarrollo Arduino IDE. Se crearon dos archivos de código: uno para el esclavo, que se encarga de leer los datos del sensor, y otro para el maestro, que solicita y procesa los datos.
 El esclavo utiliza el protocolo I2C, a través de la librería Wire.h, para comunicarse con el maestro. La dirección I2C del esclavo se establece en 0x04. El sensor de temperatura se conecta al pin analógico A0. Al recibir una solicitud del maestro, el esclavo realiza una conversión analógico-digital del valor leído del sensor, lo escala a un rango de voltaje y posteriormente lo convierte a una temperatura en grados Celsius. El valor de la temperatura se envía al maestro como respuesta a la solicitud.
 
+![image](https://github.com/user-attachments/assets/ddcb98c0-bd99-4856-bcc4-9dcd76645b13)
+
+El archivo del maestro, importa 3 librerías para la comunicación serial, la conexión a Wifi y la realización de peticiones HTTP a ThingSpeak. Posterior a esto se definieron las credenciales Wifi y la clave de acceso para enviar datos a un canal de ThingSpeaky se estableció el pin 17 como salida para controlar el LED. Y el ESP32 intenta conectarse a la red WiFi especificada.
+
+En el bucle principal, se le solicita un byte del esclavo I2C con dirección 0x04. Lee el valor recibido del esclavo y lo almacena en la variable temperatura. Si la temperatura supera los 30°C, enciende el LED o si la temperatura es menor o igual a 30°C, apaga el LED.
+
+Se Construye la URL para enviar datos a ThingSpeak, incluyendo la API Key y el valor de la temperatura, para esto se crea un objeto para realizar peticiones HTTP. Posteriormente, inicia la petición GET a la URL de ThingSpeak y almacena el código de respuesta de la petición HTTP. Si la petición se realizó con éxito, indica que los datos se enviaron a ThingSpeak y finalmente, se cierra la conexión HTTP.
+
 
 # Creación de la interfaz de usuario
 
